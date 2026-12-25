@@ -1,5 +1,22 @@
 :root {
   --color-surface: rgba(15, 23, 42, 0.35);
+  --color-surface-container: #16243d;
+  --color-surface-border: rgba(255, 255, 255, 0.25);
+  --color-surface-border-subtle: rgba(255, 255, 255, 0.16);
+
+  --color-accent: #38bdf8;
+  --color-accent-shadow: #0284c7;
+  --color-success: #34d399;
+  --color-success-shadow: #059669;
+  --color-danger: #fb7185;
+  --color-danger-shadow: #e11d48;
+  --color-danger-soft: #fda4af;
+  --color-coal: #0f172a;
+  --color-night: #0b192c;
+  --color-sun: #facc15;
+
+  --color-text-primary: #f4faff;
+  --color-text-muted: #cbd5e1;
 
   --font-display: "Nunito", system-ui, sans-serif;
   --font-body: "Open Sans", system-ui, sans-serif;
@@ -11,4 +28,12 @@
   --text-lg: 1.125rem; /* 18px */
   --text-xl: 1.375rem; /* 22px */
   --text-2xl: 1.75rem; /* 28px */
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
 }
