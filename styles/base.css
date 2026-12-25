@@ -17,6 +17,15 @@ body {
   max-width: 1180px;
   min-height: 100dvh;
   margin-inline: auto;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 
 main {
@@ -36,6 +45,7 @@ button,
 input {
   font: inherit;
   color: inherit;
+  background: none;
 }
 
 ul {

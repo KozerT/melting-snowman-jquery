@@ -1,5 +1,6 @@
-@layer tokens, base, layout, components;
+@layer fonts, tokens, base, layout, components;
 
+@import url(fonts.css) layer(fonts);
 @import url(tokens.css) layer(tokens);
 @import url(base.css) layer(base);
 @import url(layout.css) layer(layout);
