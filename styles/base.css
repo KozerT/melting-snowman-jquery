@@ -41,6 +41,12 @@ input {
   background: none;
 }
 
+button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+
 ul {
   list-style: none;
 }

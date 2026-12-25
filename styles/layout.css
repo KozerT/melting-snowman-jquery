@@ -7,7 +7,37 @@
   width: 100%;
   justify-content: space-between;
   padding: var(--space-12);
-  background: var(--color-gradient-main);
+}
+
+.app-container.is-stage-0 {
+  background: var(--gradient-stage-0);
+}
+
+.app-container.is-stage-1 {
+  background: var(--gradient-stage-1);
+}
+
+.app-container.is-stage-2 {
+  background: var(--gradient-stage-2);
+}
+
+.app-container.is-stage-3 {
+  background: var(--gradient-stage-3);
+}
+
+.app-container.is-stage-4 {
+  background: var(--gradient-stage-4);
+}
+
+.app-container.is-stage-5 {
+  background: var(--gradient-stage-5);
+}
+.app-container.is-stage-6 {
+  background: var(--gradient-stage-6);
+}
+
+.app-container.is-win {
+  background: var(--gradient-win);
 }
 
 .game-wrapper {
@@ -26,5 +56,6 @@
   }
   .game-wrapper {
     justify-content: center;
+    gap: var(--space-20);
   }
 }

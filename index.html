@@ -9,7 +9,7 @@
     <script src="scripts/index.js"></script>
   </head>
   <body>
-    <div class="app-container" id="app-container">
+    <div class="app-container is-stage-0" id="app-container">
       <div class="game-wrapper">
         <header class="header">
           <div class="logo">
@@ -29,7 +29,18 @@
             </div>
           </div>
         </header>
-        <main></main>
+        <main class="game-board">
+          <section id="snowman-stage" class="snowman-stage is-stage-0">
+            <img
+              src="./assets/snowman/snowman_stage_0.webp"
+              alt="Snowman on a hill during deep winter "
+              width="100%"
+              height="auto"
+              id="snowman-img"
+              class="snowman-img"
+            />
+          </section>
+        </main>
       </div>
     </div>
   </body>

@@ -30,3 +30,15 @@
 .badge-losses .badge-value {
   color: var(--color-danger);
 }
+
+@media (min-width: 768px) {
+  .badge {
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-16);
+  }
+
+  .badge-label,
+  .badge-value {
+    font-size: var(--text-base);
+  }
+}

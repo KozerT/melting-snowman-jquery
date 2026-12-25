@@ -4,6 +4,54 @@
   --color-surface-border: rgba(255, 255, 255, 0.25);
   --color-surface-border-subtle: rgba(255, 255, 255, 0.16);
   --color-gradient-main: linear-gradient(180deg, #0b192c 0%, #1e4d7b 100%);
+  --gradient-stage-0: linear-gradient(180deg, #0b192c 0%, #1e4d7b 100%);
+  --gradient-stage-1: linear-gradient(
+    180deg,
+    #102542 0%,
+    #2b5b84 72%,
+    #e29578 100%
+  );
+  --gradient-stage-2: linear-gradient(
+    180deg,
+    #194575 0%,
+    #3e82b5 70%,
+    #f4c095 100%
+  );
+
+  --gradient-stage-3: linear-gradient(
+    180deg,
+    #1e63a6 0%,
+    #57a6d9 68%,
+    #fde68a 100%
+  );
+
+  --gradient-stage-4: linear-gradient(
+    180deg,
+    #2580c9 0%,
+    #6cc3ee 65%,
+    #fef08a 100%
+  );
+
+  --gradient-stage-5: linear-gradient(
+    180deg,
+    #2fa4e7 0%,
+    #7dd3fc 62%,
+    #fef08a 100%
+  );
+
+  --gradient-stage-6: linear-gradient(
+    180deg,
+    #38bdf8 0%,
+    #93e2fd 58%,
+    #fef08a 100%
+  );
+
+  --gradient-win: linear-gradient(
+    180deg,
+    #0b192c 0%,
+    #133b5c 65%,
+    #1a5e63 100%
+  );
 
   --color-accent: #38bdf8;
   --color-accent-shadow: #0284c7;
