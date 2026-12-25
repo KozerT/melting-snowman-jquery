@@ -3,7 +3,6 @@
   --color-surface-container: #16243d;
   --color-surface-border: rgba(255, 255, 255, 0.25);
   --color-surface-border-subtle: rgba(255, 255, 255, 0.16);
-  --color-gradient-main: linear-gradient(180deg, #0b192c 0%, #1e4d7b 100%);
   --gradient-stage-0: linear-gradient(180deg, #0b192c 0%, #1e4d7b 100%);
   --gradient-stage-1: linear-gradient(
     180deg,
@@ -88,4 +87,11 @@
   --space-32: 2rem;
 
   --radius-full: 9999px;
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+
+  --shadow-stage: 0 18px 40px rgba(11, 25, 44, 0.38);
+  --ease-stage: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-stage: 320ms var(--ease-stage);
 }
