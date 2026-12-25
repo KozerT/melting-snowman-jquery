@@ -9,9 +9,28 @@
     <script src="scripts/index.js"></script>
   </head>
   <body>
-    <header class="header">
-      <h1 class="header-title">Melting Snowman</h1>
-    </header>
-    <main></main>
+    <div class="app-container" id="app-container">
+      <div class="game-wrapper">
+        <header class="header">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1 class="logo-title">Melting Snowman</h1>
+          </div>
+
+          <div class="stats">
+            <div class="badge badge-wins">
+              <span class="badge-label">Wins</span>
+              <span id="stat-wins" class="badge-value">0</span>
+            </div>
+
+            <div class="badge badge-losses">
+              <span class="badge-label">Losses</span>
+              <span id="stat-losses" class="badge-value">0</span>
+            </div>
+          </div>
+        </header>
+        <main></main>
+      </div>
+    </div>
   </body>
 </html>

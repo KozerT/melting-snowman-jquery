@@ -1,7 +1,54 @@
 .header {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: var(--space-4);
 }
 
-.header-title {
-  font-size: 38px;
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.logo-icon {
+  mask: url("../../assets/icons/snowflake-icon.svg") center / contain no-repeat;
+  background-color: var(--color-accent);
+  width: 18px;
+  height: 18px;
+}
+
+.logo-title {
+  font-size: var(--text-lg);
+  letter-spacing: -0.24px;
+  color: var(--color-text-primary);
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .header {
+    justify-content: space-between;
+    padding: var(--space-8) var(--space-4);
+    gap: var(--space-12);
+  }
+
+  .logo {
+    gap: var(--space-12);
+  }
+
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .logo-title {
+    font-size: var(--text-2xl);
+  }
 }
