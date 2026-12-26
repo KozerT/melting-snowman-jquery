@@ -7,3 +7,5 @@
 @import url(components/header.css) layer(components);
 @import url(components/badge.css) layer(components);
 @import url(components/snowman.css) layer(components);
+@import url(components/word-panel.css) layer(components);
+@import url(components/hint.css) layer(components);
