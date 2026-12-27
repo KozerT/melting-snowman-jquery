@@ -9,3 +9,5 @@
 @import url(components/snowman.css) layer(components);
 @import url(components/word-panel.css) layer(components);
 @import url(components/hint.css) layer(components);
+@import url(components/keyboard.css) layer(components);
+@import url(components/button.css) layer(components);
