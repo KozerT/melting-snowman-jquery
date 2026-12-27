@@ -7,6 +7,7 @@ $(() => {
   const hintText = $("#hint-text")
 
   let remainingWords = []
+  let guessedLetters = []
   let currentWordObject
 
   const buildKeyBoard = () => {
@@ -28,15 +29,19 @@ $(() => {
 
     const randomIndex = Math.floor(Math.random() * remainingWords.length)
     const pickedWord = remainingWords[randomIndex]
-    //https://stackoverflow.com/questions/10139916/grep-vs-filter-in-jquery  - grep only for legacy code, filter is better
     remainingWords = remainingWords.filter((item) => item !== pickedWord)
     return pickedWord
   }
 
   const renderWord = () => {
-    const cells = $.map([...currentWordObject.word], () =>
-      $("<div>").addClass("letter-cell is-empty")
-    )
+    const cells = $.map([...currentWordObject.word], (letter) => {
+      const isGuessed = guessedLetters.includes(letter)
+
+      return $("<div>", {
+        class: isGuessed ? "letter-cell is-revealed" : "letter-cell is-empty",
+        text: isGuessed ? letter : "",
+      })
+    })
     wordCells.empty().append(cells)
   }
 
@@ -56,8 +61,18 @@ $(() => {
     setHintOpen(isClosed)
   })
 
+  keyboard.on("click", ".btn-key", (event) => {
+    const key = $(event.currentTarget)
+    const letter = key.text()
+    const isHit = currentWordObject.word.includes(letter)
+    key.addClass(isHit ? "is-correct" : "is-wrong").prop("disabled", true)
+    guessedLetters.push(letter)
+    renderWord()
+  })
+
   const startRound = () => {
     currentWordObject = pickRandomWordObject()
+    guessedLetters = []
     renderWord()
     hintText.text(currentWordObject.hint)
     setHintOpen(false)
