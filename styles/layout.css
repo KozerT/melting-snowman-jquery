@@ -1,4 +1,6 @@
 .app-container {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -7,6 +9,13 @@
   width: 100%;
   justify-content: space-between;
   padding: var(--space-12);
+  overflow-x: hidden;
+}
+
+.bg-fade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 
 .is-stage-0 {

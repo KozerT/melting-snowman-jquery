@@ -1,4 +1,5 @@
 const KEYBOARD = "QWERTYUIOPÅASDFGHJKLÖÄZXCVBNM"
+const MAX_WRONG_GUESSES = 6 // same amount as a snowmen stages;
 
 var WORDS = [
   {

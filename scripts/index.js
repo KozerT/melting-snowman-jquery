@@ -1,4 +1,7 @@
 $(() => {
+  const appContainer = $("#app-container")
+  const stage = $("#snowman-stage")
+  const snowmanImage = $("#snowman-img")
   const keyboard = $("#keyboard")
   const wordCells = $("#word-cells")
   const hintToggleBtn = $("#hint-toggle-btn")
@@ -6,9 +9,30 @@ $(() => {
   const hintBox = $("#hint-box")
   const hintText = $("#hint-text")
 
+  let wrongCount = 0
   let remainingWords = []
   let guessedLetters = []
   let currentWordObject
+
+  const fadeBackground = () => {
+    $("<div>", { class: "bg-fade" })
+      .css("background-image", appContainer.css("background-image"))
+      .prependTo(appContainer)
+      .fadeOut(1000, () => {
+        $(this).remove()
+      })
+  }
+
+  const renderStage = () => {
+    fadeBackground()
+    snowmanImage.attr(
+      "src",
+      `./assets/snowman/snowman_stage_${wrongCount}.webp`
+    )
+    appContainer.attr("class", `app-container is-stage-${wrongCount}`)
+
+    stage.attr("class", `snowman-stage is-stage-${wrongCount}`)
+  }
 
   const buildKeyBoard = () => {
     const keys = $.map([...KEYBOARD], (letter) =>
@@ -65,14 +89,25 @@ $(() => {
     const key = $(event.currentTarget)
     const letter = key.text()
     const isHit = currentWordObject.word.includes(letter)
+
     key.addClass(isHit ? "is-correct" : "is-wrong").prop("disabled", true)
     guessedLetters.push(letter)
     renderWord()
+
+    if (!isHit) {
+      wrongCount += 1
+      renderStage()
+    }
+
+    if (wrongCount === MAX_WRONG_GUESSES) {
+      keyboard.find(".btn-key").prop("disabled", true)
+    }
   })
 
   const startRound = () => {
     currentWordObject = pickRandomWordObject()
     guessedLetters = []
+    wrongCount = 0
     renderWord()
     hintText.text(currentWordObject.hint)
     setHintOpen(false)
