@@ -43,13 +43,7 @@
           </section>
           <section class="puzzle-section">
             <div class="word-panel">
-              <!-- TODO: remove, for testing -->
-              <div id="word-cells" class="word-cells">
-                <div class="letter-cell is-revealed">S</div>
-                <div class="letter-cell is-revealed is-pop">N</div>
-                <div class="letter-cell is-empty"></div>
-                <div class="letter-cell is-missed">W</div>
-              </div>
+              <div id="word-cells" class="word-cells"></div>
             </div>
             <div class="hint">
               <div class="hint-actions">
@@ -57,16 +51,14 @@
                   type="button"
                   id="hint-toggle-btn"
                   class="btn btn-ghost"
+                  aria-expanded="false"
                 >
                   <span class="hint-icon"></span>
                   <span id="hint-btn-label">Show Hint</span>
                 </button>
               </div>
               <div class="hint-box" id="hint-box">
-                <!-- TODO: remove test text -->
-                <p id="hint-text" id="hint-text">
-                  You can see it during winter in Europe
-                </p>
+                <p id="hint-text" class="hint-text"></p>
               </div>
             </div>
 

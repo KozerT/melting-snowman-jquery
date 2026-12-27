@@ -3,7 +3,7 @@ const KEYBOARD = "QWERTYUIOPÅASDFGHJKLÖÄZXCVBNM"
 var WORDS = [
   {
     word: "JULBOCK",
-    hint: "Traditional straw goat—famous for the giant one built each winter in Gävle.",
+    hint: "Traditional straw goat - famous for the giant one built each winter in Gävle.",
   },
   {
     word: "LUSSEBULLE",
@@ -15,7 +15,7 @@ var WORDS = [
   },
   {
     word: "PEPPARKAKA",
-    hint: "Thin spiced gingerbread cookie—modern Swedes love topping it with blue cheese.",
+    hint: "Thin spiced gingerbread cookie-modern Swedes love topping it with blue cheese.",
   },
   {
     word: "JULBORD",
@@ -60,7 +60,7 @@ var WORDS = [
   },
   {
     word: "SKÅL",
-    hint: 'Swedish word for "cheers"—customarily said while making direct eye contact.',
+    hint: 'Swedish word for "cheers" - customarily said while making direct eye contact.',
   },
   {
     word: "NYÅRSLÖFTE",
