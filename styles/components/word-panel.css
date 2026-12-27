@@ -12,6 +12,15 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+.word-description {
+  font-size: var(--text-md);
+  letter-spacing: 0.5px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--color-text-primary);
 }
 
 .letter-cell {

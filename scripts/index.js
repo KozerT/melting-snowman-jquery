@@ -4,6 +4,7 @@ $(() => {
   const snowmanImage = $("#snowman-img")
   const keyboard = $("#keyboard")
   const wordCells = $("#word-cells")
+  const wordDescription = $("#word-description")
   const hintToggleBtn = $("#hint-toggle-btn")
   const hintBtnLabel = $("#hint-btn-label")
   const hintBox = $("#hint-box")
@@ -109,6 +110,7 @@ $(() => {
     guessedLetters = []
     wrongCount = 0
     renderWord()
+    wordDescription.text(currentWordObject.description)
     hintText.text(currentWordObject.hint)
     setHintOpen(false)
     console.log(currentWordObject.word)
