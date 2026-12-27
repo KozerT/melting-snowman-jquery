@@ -10,24 +10,6 @@
   box-shadow: var(--shadow-stage);
 }
 
-.keyboard-row {
-  display: contents;
-}
-
-.keyboard-row-10 {
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-}
-
-.keyboard-row-9 {
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  padding-inline: 4%;
-}
-
-.keyboard-row-7 {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  padding-inline: 12%;
-}
-
 .keyboard .btn-key {
   flex: none;
   width: var(--touch-target);
