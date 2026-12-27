@@ -6,23 +6,20 @@ $(() => {
   const hintBox = $("#hint-box")
   const hintText = $("#hint-text")
 
+  let remainingWords = []
+  let currentWordObject
+
   const buildKeyBoard = () => {
-    const keys = $.map(KEYBOARD.split(""), (letter) =>
-      $("<button>").attr("type", "button").addClass("btn btn-key").text(letter)
+    const keys = $.map([...KEYBOARD], (letter) =>
+      $("<button>", {
+        type: "button",
+        class: "btn btn-key",
+        text: letter,
+      })
     )
-    // const keys = [...KEYBOARD].map((letter) =>
-    //   $("<button>", {
-    //     type: "button",
-    //     class: "btn btn-key",
-    //     text: letter,
-    //   })
-    // )
 
     keyboard.append(keys)
   }
-
-  let remainingWords = []
-  let currentWordObject
 
   const pickRandomWordObject = () => {
     if (remainingWords.length === 0) {
@@ -31,20 +28,15 @@ $(() => {
 
     const randomIndex = Math.floor(Math.random() * remainingWords.length)
     const pickedWord = remainingWords[randomIndex]
-    // remainingWords = remainingWords.filter((item) => item !== pickedWord)
-    remainingWords = $.grep(remainingWords, (item) => item !== pickedWord)
+    //https://stackoverflow.com/questions/10139916/grep-vs-filter-in-jquery  - grep only for legacy code, filter is better
+    remainingWords = remainingWords.filter((item) => item !== pickedWord)
     return pickedWord
   }
 
   const renderWord = () => {
-    const cells = $.map(currentWordObject.word.split(""), () =>
+    const cells = $.map([...currentWordObject.word], () =>
       $("<div>").addClass("letter-cell is-empty")
     )
-    // const cells = [...currentWordObject.word].map(() =>
-    //   $("<div>", {
-    //     class: "letter-cell is-empty",
-    //   })
-    // )
     wordCells.empty().append(cells)
   }
 
