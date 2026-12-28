@@ -11,3 +11,4 @@
 @import url(components/hint.css) layer(components);
 @import url(components/keyboard.css) layer(components);
 @import url(components/button.css) layer(components);
+@import url(components/modal.css) layer(components);

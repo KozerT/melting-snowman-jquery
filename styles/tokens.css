@@ -2,11 +2,15 @@
   --color-surface-container: #16243d;
 
   --color-surface: rgba(15, 23, 42, 0.35);
+  --color-surface-modal: rgba(15, 23, 42, 0.65);
+  --color-surface-dialog: rgba(15, 23, 42, 0.9);
+  --color-surface: rgba(15, 23, 42, 0.35);
   --color-surface-border: rgba(255, 255, 255, 0.25);
   --color-surface-border-subtle: rgba(255, 255, 255, 0.16);
   --color-cell-revealed: rgba(15, 23, 42, 0.55);
   --color-cell-missed: rgba(251, 113, 133, 0.28);
   --color-btn-key-bg: rgba(15, 23, 42, 0.65);
+
   --gradient-stage-0: linear-gradient(180deg, #0b192c 0%, #1e4d7b 100%);
   --gradient-stage-1: linear-gradient(
     180deg,
@@ -20,28 +24,24 @@
     #3e82b5 70%,
     #f4c095 100%
   );
-
   --gradient-stage-3: linear-gradient(
     180deg,
     #1e63a6 0%,
     #57a6d9 68%,
     #fde68a 100%
   );
-
   --gradient-stage-4: linear-gradient(
     180deg,
     #2580c9 0%,
     #6cc3ee 65%,
     #fef08a 100%
   );
-
   --gradient-stage-5: linear-gradient(
     180deg,
     #2fa4e7 0%,
     #7dd3fc 62%,
     #fef08a 100%
   );
-
   --gradient-stage-6: linear-gradient(
     180deg,
     #38bdf8 0%,

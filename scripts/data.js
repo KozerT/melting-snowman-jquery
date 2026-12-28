@@ -114,3 +114,12 @@ var WORDS = [
     hint: "Removable metal spikes strapped onto shoes so you do not slip on icy sidewalks.",
   },
 ]
+
+const GAME_OUTCOMES = {
+  won: {
+    title: "Congrats 🥳 You Won!",
+    description: "You guessed the word before spring arrived.",
+  },
+  lost: "Snowman Melted...",
+  description: "The warm spring sun melted the snowman this round.",
+}
