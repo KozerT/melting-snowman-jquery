@@ -14,6 +14,7 @@ $(() => {
   const modalDesc = $("#modal-desc")
   const modalWord = $("#modal-word")
   const playAgainBtn = $("#play-again-btn")
+  const modalCloseBtn = $("#modal-close-btn")
 
   let wrongCount = 0
   let remainingWords = []
@@ -21,7 +22,9 @@ $(() => {
   let currentWordObject
 
   const fadeBackground = () => {
-    $("<div>", { class: "bg-fade" })
+    const fade = $("<div>", { class: "bg-fade" })
+
+    fade
       .css("background-image", appContainer.css("background-image"))
       .prependTo(appContainer)
       .fadeOut(1000, () => {
@@ -50,6 +53,13 @@ $(() => {
     )
 
     keyboard.empty().append(keys)
+  }
+
+  const closeModal = () => {
+    if (!gameModal.hasClass("is-open")) return
+
+    gameModal.removeClass("is-open")
+    startRound()
   }
 
   const pickRandomWordObject = () => {
@@ -118,9 +128,13 @@ $(() => {
     }
   })
 
-  playAgainBtn.on("click", () => {
-    gameModal.removeClass("is-open").attr("aria-hidden", "true")
-    startRound()
+  playAgainBtn.on("click", closeModal)
+  modalCloseBtn.on("click", closeModal)
+
+  $(document).on("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeModal()
+    }
   })
 
   const endRound = (result) => {
@@ -137,7 +151,7 @@ $(() => {
     modalTittle.toggleClass("is-loss", result === "lost")
     modalDesc.text(GAME_OUTCOMES[result].description)
     modalWord.text(currentWordObject.word)
-    gameModal.addClass("is-open").attr("aria-hidden", "false")
+    gameModal.addClass("is-open")
   }
 
   const startRound = () => {
@@ -146,10 +160,10 @@ $(() => {
     guessedLetters = []
     wrongCount = 0
     renderWord()
+    renderStage()
     wordDescription.text(currentWordObject.description)
     hintText.text(currentWordObject.hint)
     setHintOpen(false)
-    console.log(currentWordObject.word)
   }
   startRound()
 })
