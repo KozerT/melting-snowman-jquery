@@ -18,12 +18,14 @@ $(() => {
   const statWins = $("#stat-wins")
   const statLosses = $("#stat-losses")
 
-  let wrongCount = 0
-  let remainingWords = []
-  let guessedLetters = []
-  let currentWordObject
-  let wins = 0
-  let losses = 0
+  const state = {
+    wrongCount: 0,
+    remainingWords: [],
+    guessedLetters: [],
+    currentWordObject: null,
+    wins: 0,
+    losses: 0,
+  }
 
   const fadeBackground = () => {
     const fade = $("<div>", { class: "bg-fade" })
@@ -40,11 +42,11 @@ $(() => {
     fadeBackground()
     snowmanImage.attr(
       "src",
-      `./assets/snowman/snowman_stage_${wrongCount}.webp`
+      `./assets/snowman/snowman_stage_${state.wrongCount}.webp`
     )
-    appContainer.attr("class", `app-container is-stage-${wrongCount}`)
+    appContainer.attr("class", `app-container is-stage-${state.wrongCount}`)
 
-    stage.attr("class", `snowman-stage is-stage-${wrongCount}`)
+    stage.attr("class", `snowman-stage is-stage-${state.wrongCount}`)
   }
 
   const buildKeyBoard = () => {
@@ -68,19 +70,21 @@ $(() => {
   }
 
   const pickRandomWordObject = () => {
-    if (remainingWords.length === 0) {
-      remainingWords = WORDS
+    if (state.remainingWords.length === 0) {
+      state.remainingWords = WORDS
     }
 
-    const randomIndex = Math.floor(Math.random() * remainingWords.length)
-    const pickedWord = remainingWords[randomIndex]
-    remainingWords = remainingWords.filter((item) => item !== pickedWord)
+    const randomIndex = Math.floor(Math.random() * state.remainingWords.length)
+    const pickedWord = state.remainingWords[randomIndex]
+    state.remainingWords = state.remainingWords.filter(
+      (item) => item !== pickedWord
+    )
     return pickedWord
   }
 
   const renderWord = () => {
-    const cells = $.map([...currentWordObject.word], (letter) => {
-      const isGuessed = guessedLetters.includes(letter)
+    const cells = $.map([...state.currentWordObject.word], (letter) => {
+      const isGuessed = state.guessedLetters.includes(letter)
 
       return $("<div>", {
         class: isGuessed ? "letter-cell is-revealed" : "letter-cell is-empty",
@@ -109,22 +113,22 @@ $(() => {
   keyboard.on("click", ".btn-key", (event) => {
     const key = $(event.currentTarget)
     const letter = key.text()
-    const isHit = currentWordObject.word.includes(letter)
+    const isHit = state.currentWordObject.word.includes(letter)
 
     key.addClass(isHit ? "is-correct" : "is-wrong").prop("disabled", true)
-    guessedLetters.push(letter)
+    state.guessedLetters.push(letter)
     renderWord()
 
     if (!isHit) {
-      wrongCount += 1
+      state.wrongCount += 1
       renderStage()
     }
 
-    const isWon = [...currentWordObject.word].every((item) =>
-      guessedLetters.includes(item)
+    const isWon = [...state.currentWordObject.word].every((item) =>
+      state.guessedLetters.includes(item)
     )
 
-    const isLost = wrongCount === MAX_WRONG_GUESSES
+    const isLost = state.wrongCount === MAX_WRONG_GUESSES
 
     if (isWon) {
       endRound("won")
@@ -149,11 +153,11 @@ $(() => {
 
   const addResults = (result) => {
     if (result === "won") {
-      wins += 1
-      statWins.text(wins)
+      state.wins += 1
+      statWins.text(state.wins)
     } else {
-      losses += 1
-      statLosses.text(losses)
+      state.losses += 1
+      statLosses.text(state.losses)
     }
   }
 
@@ -171,19 +175,19 @@ $(() => {
     modalTittle.toggleClass("is-won", result === "won")
     modalTittle.toggleClass("is-loss", result === "lost")
     modalDesc.text(GAME_OUTCOMES[result].description)
-    modalWord.text(currentWordObject.word)
+    modalWord.text(state.currentWordObject.word)
     gameModal.addClass("is-open")
   }
 
   const startRound = () => {
     buildKeyBoard()
-    currentWordObject = pickRandomWordObject()
-    guessedLetters = []
-    wrongCount = 0
+    state.currentWordObject = pickRandomWordObject()
+    state.guessedLetters = []
+    state.wrongCount = 0
     renderWord()
     renderStage()
-    wordDescription.text(currentWordObject.description)
-    hintText.text(currentWordObject.hint)
+    wordDescription.text(state.currentWordObject.description)
+    hintText.text(state.currentWordObject.hint)
     setHintOpen(false)
   }
   startRound()
