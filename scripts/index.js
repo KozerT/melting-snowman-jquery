@@ -9,6 +9,11 @@ $(() => {
   const hintBtnLabel = $("#hint-btn-label")
   const hintBox = $("#hint-box")
   const hintText = $("#hint-text")
+  const gameModal = $("#game-modal")
+  const modalTittle = $("#modal-tittle")
+  const modalDesc = $("#modal-desc")
+  const modalWord = $("#modal-word")
+  const playAgainBtn = $("#play-again-btn")
 
   let wrongCount = 0
   let remainingWords = []
@@ -44,7 +49,7 @@ $(() => {
       })
     )
 
-    keyboard.append(keys)
+    keyboard.empty().append(keys)
   }
 
   const pickRandomWordObject = () => {
@@ -100,12 +105,43 @@ $(() => {
       renderStage()
     }
 
-    if (wrongCount === MAX_WRONG_GUESSES) {
-      keyboard.find(".btn-key").prop("disabled", true)
+    const isWon = [...currentWordObject.word].every((item) =>
+      guessedLetters.includes(item)
+    )
+
+    const isLost = wrongCount === MAX_WRONG_GUESSES
+
+    if (isWon) {
+      endRound("won")
+    } else if (isLost) {
+      endRound("lost")
     }
   })
 
+  playAgainBtn.on("click", () => {
+    gameModal.removeClass("is-open").attr("aria-hidden", "true")
+    startRound()
+  })
+
+  const endRound = (result) => {
+    keyboard.find(".btn-key").prop("disabled", true)
+
+    if (result === "won") {
+      snowmanImage.attr("src", "./assets/snowman/snowman_stage_win.webp")
+      appContainer.attr("class", "app-container is-win")
+      stage.attr("class", "snowman-stage is-win")
+    }
+
+    modalTittle.text(GAME_OUTCOMES[result].title)
+    modalTittle.toggleClass("is-won", result === "won")
+    modalTittle.toggleClass("is-loss", result === "lost")
+    modalDesc.text(GAME_OUTCOMES[result].description)
+    modalWord.text(currentWordObject.word)
+    gameModal.addClass("is-open").attr("aria-hidden", "false")
+  }
+
   const startRound = () => {
+    buildKeyBoard()
     currentWordObject = pickRandomWordObject()
     guessedLetters = []
     wrongCount = 0
@@ -115,7 +151,5 @@ $(() => {
     setHintOpen(false)
     console.log(currentWordObject.word)
   }
-
-  buildKeyBoard()
   startRound()
 })

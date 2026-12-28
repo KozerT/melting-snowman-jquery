@@ -120,6 +120,8 @@ const GAME_OUTCOMES = {
     title: "Congrats 🥳 You Won!",
     description: "You guessed the word before spring arrived.",
   },
-  lost: "Snowman Melted...",
-  description: "The warm spring sun melted the snowman this round.",
+  lost: {
+    title: "Snowman Melted...",
+    description: "The warm spring sun melted the snowman this round.",
+  },
 }
