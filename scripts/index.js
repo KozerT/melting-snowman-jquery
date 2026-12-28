@@ -15,11 +15,15 @@ $(() => {
   const modalWord = $("#modal-word")
   const playAgainBtn = $("#play-again-btn")
   const modalCloseBtn = $("#modal-close-btn")
+  const statWins = $("#stat-wins")
+  const statLosses = $("#stat-losses")
 
   let wrongCount = 0
   let remainingWords = []
   let guessedLetters = []
   let currentWordObject
+  let wins = 0
+  let losses = 0
 
   const fadeBackground = () => {
     const fade = $("<div>", { class: "bg-fade" })
@@ -137,7 +141,18 @@ $(() => {
     }
   })
 
+  const addResults = (result) => {
+    if (result === "won") {
+      wins += 1
+      statWins.text(wins)
+    } else {
+      losses += 1
+      statLosses.text(losses)
+    }
+  }
+
   const endRound = (result) => {
+    addResults(result)
     keyboard.find(".btn-key").prop("disabled", true)
 
     if (result === "won") {
