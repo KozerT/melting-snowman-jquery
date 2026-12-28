@@ -50,6 +50,7 @@ $(() => {
   const buildKeyBoard = () => {
     const keys = $.map([...KEYBOARD], (letter) =>
       $("<button>", {
+        id: `key-${letter}`,
         type: "button",
         class: "btn btn-key",
         text: letter,
@@ -136,8 +137,13 @@ $(() => {
   modalCloseBtn.on("click", closeModal)
 
   $(document).on("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeModal()
+    if (event.ctrKey || event.metaKey || event.altKey) return
+    if (event.key === "Escape") closeModal()
+
+    const letter = event.key.toUpperCase()
+
+    if (/^[A-Z]$/.test(letter)) {
+      $(`#key-${letter}`).trigger("click")
     }
   })
 
