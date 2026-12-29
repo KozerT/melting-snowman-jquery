@@ -45,7 +45,7 @@
   background: var(--gradient-stage-6);
 }
 
-.is-win {
+.is-stage-win {
   background: var(--gradient-win);
 }
 

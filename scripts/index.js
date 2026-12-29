@@ -38,15 +38,12 @@ $(() => {
       })
   }
 
-  const renderStage = () => {
+  const renderStage = (stageName) => {
     fadeBackground()
-    snowmanImage.attr(
-      "src",
-      `./assets/snowman/snowman_stage_${state.wrongCount}.webp`
-    )
-    appContainer.attr("class", `app-container is-stage-${state.wrongCount}`)
+    snowmanImage.attr("src", `./assets/snowman/snowman_stage_${stageName}.webp`)
+    appContainer.attr("class", `app-container is-stage-${stageName}`)
 
-    stage.attr("class", `snowman-stage is-stage-${state.wrongCount}`)
+    stage.attr("class", `snowman-stage is-stage-${stageName}`)
   }
 
   const buildKeyBoard = () => {
@@ -121,7 +118,7 @@ $(() => {
 
     if (!isHit) {
       state.wrongCount += 1
-      renderStage()
+      renderStage(state.wrongCount)
     }
 
     const isWon = [...state.currentWordObject.word].every((item) =>
@@ -166,12 +163,8 @@ $(() => {
     keyboard.find(".btn-key").prop("disabled", true)
 
     if (result === "won") {
-      snowmanImage
-        .hide()
-        .attr("src", "./assets/snowman/snowman_stage_win.webp")
-        .fadeIn(600)
-      appContainer.attr("class", "app-container is-win")
-      stage.attr("class", "snowman-stage is-win")
+      renderStage("win")
+      snowmanImage.hide().fadeIn(600)
     }
 
     if (result === "lost") {
@@ -184,9 +177,10 @@ $(() => {
       })
     }
 
-    modalTittle.text(GAME_OUTCOMES[result].title)
-    modalTittle.toggleClass("is-won", result === "won")
-    modalTittle.toggleClass("is-loss", result === "lost")
+    modalTittle
+      .text(GAME_OUTCOMES[result].title)
+      .toggleClass("is-won", result === "won")
+      .toggleClass("is-loss", result === "lost")
     modalDesc.text(GAME_OUTCOMES[result].description)
     modalWord.text(state.currentWordObject.word)
     setTimeout(() => gameModal.addClass("is-open"), 900)
@@ -198,7 +192,7 @@ $(() => {
     state.guessedLetters = []
     state.wrongCount = 0
     renderWord()
-    renderStage()
+    renderStage(state.wrongCount)
     wordDescription.text(state.currentWordObject.description)
     hintText.text(state.currentWordObject.hint)
     setHintOpen(false)
