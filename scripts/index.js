@@ -166,14 +166,22 @@ $(() => {
     keyboard.find(".btn-key").prop("disabled", true)
 
     if (result === "won") {
-      snowmanImage.attr("src", "./assets/snowman/snowman_stage_win.webp")
+      snowmanImage
+        .hide()
+        .attr("src", "./assets/snowman/snowman_stage_win.webp")
+        .fadeIn(600)
       appContainer.attr("class", "app-container is-win")
       stage.attr("class", "snowman-stage is-win")
     }
 
     if (result === "lost") {
-      $(".letter-cell").text((n) => state.currentWordObject.word[n])
-      $(".letter-cell.is-empty").toggleClass("is-empty is-missed")
+      $(".letter-cell").each((index, element) => {
+        const cell = $(element)
+        cell.text(state.currentWordObject.word[index])
+        if (cell.hasClass("is-empty")) {
+          cell.removeClass("is-empty").addClass("is-missed")
+        }
+      })
     }
 
     modalTittle.text(GAME_OUTCOMES[result].title)
