@@ -6,7 +6,7 @@
   border: 1px solid var(--color-surface-border);
   border-radius: var(--radius-full);
   background-color: var(--color-surface-container);
-  backdrop-filter: blur(--space-12);
+  backdrop-filter: blur(var(--space-12));
 }
 
 .badge-label {

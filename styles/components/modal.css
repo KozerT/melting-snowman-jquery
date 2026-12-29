@@ -47,10 +47,10 @@
   margin-bottom: var(--space-16);
 }
 
-.modal-titles {
+.modal-tittles {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: var(--space-8);
 }
 
 .modal-tittle {

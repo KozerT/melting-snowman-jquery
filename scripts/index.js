@@ -34,7 +34,7 @@ $(() => {
       .css("background-image", appContainer.css("background-image"))
       .prependTo(appContainer)
       .fadeOut(1000, () => {
-        $(this).remove()
+        fade.remove()
       })
   }
 
@@ -141,12 +141,12 @@ $(() => {
   modalCloseBtn.on("click", closeModal)
 
   $(document).on("keydown", (event) => {
-    if (event.ctrKey || event.metaKey || event.altKey) return
+    if (event.ctrlKey || event.metaKey || event.altKey) return
     if (event.key === "Escape") closeModal()
 
     const letter = event.key.toUpperCase()
 
-    if (/^[A-Z]$/.test(letter)) {
+    if (/^[A-ZÅÄÖ]$/.test(letter)) {
       $(`#key-${letter}`).trigger("click")
     }
   })
@@ -171,12 +171,17 @@ $(() => {
       stage.attr("class", "snowman-stage is-win")
     }
 
+    if (result === "lost") {
+      $(".letter-cell").text((n) => state.currentWordObject.word[n])
+      $(".letter-cell.is-empty").toggleClass("is-empty is-missed")
+    }
+
     modalTittle.text(GAME_OUTCOMES[result].title)
     modalTittle.toggleClass("is-won", result === "won")
     modalTittle.toggleClass("is-loss", result === "lost")
     modalDesc.text(GAME_OUTCOMES[result].description)
     modalWord.text(state.currentWordObject.word)
-    gameModal.addClass("is-open")
+    setTimeout(() => gameModal.addClass("is-open"), 900)
   }
 
   const startRound = () => {

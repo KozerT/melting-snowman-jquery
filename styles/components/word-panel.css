@@ -54,22 +54,6 @@
   color: var(--color-text-primary);
 }
 
-.letter-cell.is-pop {
-  animation: tilePop var(--transition-stage);
-}
-
-@keyframes tilePop {
-  0% {
-    transform: scale(0.92);
-  }
-  55% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 @media (min-width: 768px) {
   .word-panel {
     gap: var(--space-16);
