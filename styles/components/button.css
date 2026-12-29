@@ -6,7 +6,6 @@
   font-family: var(--font-display);
   font-weight: 800;
   border-radius: var(--radius-md);
-  cursor: pointer;
 
   &:disabled {
     cursor: default;
