@@ -38,6 +38,13 @@ $(() => {
       })
   }
 
+  const shakeLetters = (letterKey) => {
+    letterKey
+      .animate({ left: -4 }, 60)
+      .animate({ left: 4 }, 60)
+      .animate({ left: 0 }, 60)
+  }
+
   const renderStage = (stageName) => {
     fadeBackground()
     snowmanImage.attr("src", `./assets/snowman/snowman_stage_${stageName}.webp`)
@@ -119,6 +126,7 @@ $(() => {
     if (!isHit) {
       state.wrongCount += 1
       renderStage(state.wrongCount)
+      shakeLetters(key)
     }
 
     const isWon = [...state.currentWordObject.word].every((item) =>
@@ -183,7 +191,7 @@ $(() => {
       .toggleClass("is-loss", result === "lost")
     modalDesc.text(GAME_OUTCOMES[result].description)
     modalWord.text(state.currentWordObject.word)
-    setTimeout(() => gameModal.addClass("is-open"), 900)
+    setTimeout(() => gameModal.addClass("is-open"), 1200)
   }
 
   const startRound = () => {

@@ -11,6 +11,7 @@
 }
 
 .keyboard .btn-key {
+  position: relative;
   flex: none;
   width: var(--touch-target);
   height: var(--touch-target);
